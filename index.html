@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡ESPERA! Tu Compra Casi Está Finalizada...</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilo para o modal de saída */
+        #exit-popup {
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen flex flex-col">
+
+    <!-- Container Principal (Conteúdo Centralizado) -->
+    <main class="w-full max-w-4xl mx-auto text-center py-10 px-4 flex flex-col items-center">
+        
+        <!-- Headline / Título -->
+        <h1 class="text-2xl md:text-[2.5rem] font-bold text-[#D92525] mb-2 leading-tight tracking-tight">
+            ¡ESPERA! Tu Compra Casi Está Finalizada...
+        </h1>
+
+        <!-- Subheadline / Subtítulo -->
+        <p class="text-gray-400 italic text-sm md:text-[0.95rem] mb-6 font-medium tracking-wide">
+            caso quiera puede apenas prosseguir bajando ahora
+        </p>
+
+        <!-- Novo Código do Vídeo (Iframe) -->
+        <div class="mb-8 w-full max-w-3xl mx-auto bg-black rounded-xl overflow-hidden shadow-2xl">
+            <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                <iframe 
+                    src="https://accesopremiummasterclass.sanarconsabor.site/player.html" 
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture" 
+                    allowfullscreen 
+                    title="Player VSL">
+                </iframe>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- HOTMART WIDGET 1 (Abaixo do Vídeo) -->
+    <div class="w-full m-0 p-0">
+        <div id="hotmart-sales-funnel"></div>
+    </div>
+
+    <!-- POPUP EXIT INTENT -->
+    <div id="exit-popup" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+        <div class="bg-white w-full max-w-lg rounded-lg shadow-2xl relative border-[6px] border-[#C0392B] animate-fade-in-up">
+            
+            <button onclick="closePopup()" class="absolute top-2 right-3 text-gray-400 hover:text-gray-600 font-bold text-2xl leading-none">&times;</button>
+
+            <div class="p-6 text-center">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-[#C0392B] mb-3 leading-tight uppercase">
+                    ¡NO PIERDAS ESTA OPORTUNIDAD!
+                </h2>
+
+                <p class="text-gray-600 text-sm md:text-base mb-6 px-2">
+                    Esta oferta especial desaparecerá si sales de esta página. Agrégalo a tu pedido ahora.
+                </p>
+
+                <div class="w-full min-h-[250px] bg-gray-50 border border-gray-200 rounded mb-4 flex items-center justify-center overflow-hidden">
+                    <div id="hotmart-sales-funnel-popup" class="w-full"></div>
+                </div>
+
+                <p class="text-gray-400 text-xs md:text-sm">
+                    Haga clic en el botón de arriba para confirmar.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+    <script>
+        // Inicializa Widgets
+        checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel');
+        try {
+            checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel-popup');
+        } catch(e) { console.log('Erro ao iniciar widget do popup:', e); }
+
+        // --- Lógica do Popup Exit Intent ---
+        const popupElement = document.getElementById('exit-popup');
+
+        function showPopup() {
+            popupElement.classList.remove('hidden');
+        }
+
+        function closePopup() {
+            popupElement.classList.add('hidden');
+        }
+
+        document.addEventListener('mouseleave', (e) => {
+            if (e.clientY < 0) showPopup();
+        });
+
+        document.body.addEventListener('mouseleave', () => {
+            showPopup();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') showPopup();
+        });
+    </script>
+</body>
+</html>
